@@ -1,0 +1,26 @@
+name: Validate Nitro-Gruvbox
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check shell and Python syntax
+        run: |
+          for script in *.sh; do bash -n "$script"; done
+          shellcheck -x *.sh
+          python3 -B -m compileall -q *.py tests
+      - name: Run isolated tests
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Verify snapshot and archive streams
+        run: |
+          ./restore.sh --check
+          cd snapshot
+          sha256sum --quiet -c SHA256SUMS
+          gzip -t ./*.tar.gz

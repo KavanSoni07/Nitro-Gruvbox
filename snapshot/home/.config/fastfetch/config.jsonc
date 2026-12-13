@@ -1,0 +1,61 @@
+{
+    "logo": {
+        "type": "builtin",
+        "source": "kali",
+        "color": {
+            "1": "#d79921",
+            "2": "#fe8019"
+        },
+        "padding": {
+            "top": 2,
+            "left": 2,
+            "right": 4
+        }
+    },
+    "display": {
+        "separator": ": ",
+        "color": {
+            "keys": "#b8bb26",
+            "title": "#fabd2f",
+            "separator": "#928374",
+            "output": "#ebdbb2"
+        }
+    },
+    "modules": [
+        "title",
+        "break",
+        {
+            "type": "custom",
+            "format": "{#yellow}╭────────── Software ──────────╮{#}"
+        },
+        {"type": "os", "key": "│ OS"},
+        {"type": "kernel", "key": "│ Kernel"},
+        {"type": "packages", "key": "│ Packages"},
+        {"type": "shell", "key": "│ Shell"},
+        {"type": "de", "key": "│ DE"},
+        {"type": "wm", "key": "│ WM"},
+        {"type": "terminal", "key": "│ Terminal"},
+        {"type": "localip", "key": "│ Local IP"},
+        {
+            "type": "custom",
+            "format": "{#yellow}├────────── Hardware ──────────┤{#}"
+        },
+        {"type": "host", "key": "│ Host"},
+        {"type": "cpu", "key": "│ CPU"},
+        {"type": "gpu", "key": "│ GPU"},
+        {"type": "memory", "key": "│ Memory"},
+        {"type": "disk", "key": "│ Disk"},
+        {
+            "type": "custom",
+            "format": "{#yellow}├─────────── Uptime ───────────┤{#}"
+        },
+        {"type": "uptime", "key": "│ Uptime"},
+        {
+            "type": "custom",
+            "format": "{#yellow}╰──────────────────────────────╯{#}"
+        },
+        "break",
+        "colors",
+        "break"
+    ]
+}
