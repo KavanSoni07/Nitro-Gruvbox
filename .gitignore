@@ -47,6 +47,9 @@
 /assets/**
 !/assets/screenshots/
 !/assets/screenshots/README.md
+!/assets/screenshots/desktop.png
+!/assets/screenshots/terminal.png
+!/assets/screenshots/qt6ct.png
 !/snapshot/
 # Only the reviewed desktop paths may enter the snapshot.
 /snapshot/**

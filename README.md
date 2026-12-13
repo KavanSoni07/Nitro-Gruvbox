@@ -10,13 +10,13 @@ A minimal, macOS-inspired Gruvbox desktop for **Kali Linux XFCE**. One guided se
 
 **Stable release** · [v1.0.0](https://github.com/KavanSoni07/Nitro-Gruvbox/releases/tag/v1.0.0) · [Install](#install) · [Roll back](#roll-back) · [Test results](docs/testing.md)
 
-<!-- Activate only after all four screenshots pass privacy review.
+## Desktop preview
+
 ![XFCE desktop with the Gruvbox panel and mountain wallpaper](assets/screenshots/desktop.png)
 
-| QTerminal | Slick Greeter | Qt6ct |
-| :---: | :---: | :---: |
-| [![Powerlevel10k and Fastfetch](assets/screenshots/terminal.png)](assets/screenshots/terminal.png) | [![Mountain login screen](assets/screenshots/login-screen.png)](assets/screenshots/login-screen.png) | [![Gruvbox Qt palette](assets/screenshots/qt6ct.png)](assets/screenshots/qt6ct.png) |
--->
+| QTerminal | Qt6ct |
+| :---: | :---: |
+| [![Powerlevel10k and Fastfetch](assets/screenshots/terminal.png)](assets/screenshots/terminal.png) | [![Gruvbox Qt palette](assets/screenshots/qt6ct.png)](assets/screenshots/qt6ct.png) |
 
 ## Features
 

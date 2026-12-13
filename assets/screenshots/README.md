@@ -1,13 +1,12 @@
 # Nitro-Gruvbox screenshots
 
-| Reserved path | Capture |
+| Preview | Capture |
 | --- | --- |
-| `assets/screenshots/desktop.png` | XFCE desktop, panel and final wallpaper |
-| `assets/screenshots/terminal.png` | QTerminal with Powerlevel10k and Fastfetch |
-| `assets/screenshots/login-screen.png` | Slick Greeter with the approved login image |
-| `assets/screenshots/qt6ct.png` | Qt6ct appearance with the Gruvbox palette |
+| [Desktop](desktop.png) | XFCE panel and mountain wallpaper |
+| [Terminal](terminal.png) | QTerminal with Powerlevel10k and Fastfetch |
+| [Qt6ct](qt6ct.png) | Gruvbox Dark palette and widget preview |
 
-Use real maintainer-supplied captures of the final build. Review usernames,
-hostnames, addresses, commands, notifications, image metadata and artwork
-permissions. Add only the approved filenames to the Git allowlist and activate
-the gallery in the main README after review.
+Use authentic PNG captures. Mask account names, hostnames and network addresses,
+remove metadata and review each image before adding its exact filename to the
+Git allowlist. A Slick Greeter preview must show the same mountain wallpaper
+as the desktop.
