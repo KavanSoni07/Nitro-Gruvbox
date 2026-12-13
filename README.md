@@ -1,95 +1,84 @@
 # Nitro-Gruvbox
 
-![Kali Linux](https://img.shields.io/badge/Kali_Linux-367BF0?logo=kalilinux&logoColor=white)
-![XFCE](https://img.shields.io/badge/XFCE-X11-285577?logo=xfce&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-282828?logo=gnubash&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11%2B-d79921?logo=python&logoColor=white)
+[![Release](https://img.shields.io/github/v/release/KavanSoni07/Nitro-Gruvbox?color=b8bb26&labelColor=282828)](https://github.com/KavanSoni07/Nitro-Gruvbox/releases/latest)
+[![License for original code](https://img.shields.io/badge/license-MIT-fabd2f?labelColor=282828)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/KavanSoni07/Nitro-Gruvbox?color=fe8019&labelColor=282828)](https://github.com/KavanSoni07/Nitro-Gruvbox/stargazers)
+[![GitHub Actions](https://img.shields.io/github/actions/workflow/status/KavanSoni07/Nitro-Gruvbox/validation.yml?branch=main&label=CI&labelColor=282828&color=83a598)](https://github.com/KavanSoni07/Nitro-Gruvbox/actions/workflows/validation.yml)
+[![v1.0.0 regression tests](https://img.shields.io/badge/regression%20tests-50%2F50-b8bb26?labelColor=282828)](docs/testing.md)
 
-A minimal, macOS-inspired Gruvbox desktop customization for Kali Linux XFCE.
+A minimal, macOS-inspired Gruvbox desktop for **Kali Linux XFCE**. One guided setup configures the desktop, terminal and login screen and saves a rollback ID.
 
-> **v1.0.0 candidate · Private review.** Start with a disposable VM. Setup
-> replaces selected settings and installs packages. Save your work and take a
-> VM snapshot first.
+**Stable release** · [v1.0.0](https://github.com/KavanSoni07/Nitro-Gruvbox/releases/tag/v1.0.0) · [Install](#install) · [Roll back](#roll-back) · [Test results](docs/testing.md)
 
-## Desktop preview
+<!-- Activate only after all four screenshots pass privacy review.
+![XFCE desktop with the Gruvbox panel and mountain wallpaper](assets/screenshots/desktop.png)
 
-[Desktop, terminal and login screenshots](assets/screenshots/README.md) are pending.
+| QTerminal | Slick Greeter | Qt6ct |
+| :---: | :---: | :---: |
+| [![Powerlevel10k and Fastfetch](assets/screenshots/terminal.png)](assets/screenshots/terminal.png) | [![Mountain login screen](assets/screenshots/login-screen.png)](assets/screenshots/login-screen.png) | [![Gruvbox Qt palette](assets/screenshots/qt6ct.png)](assets/screenshots/qt6ct.png) |
+-->
 
-- Gruvbox Dark, GruvTahoe window controls, a compact panel and Gruvbox Plus icons
-- QTerminal, Qt6ct, JetBrains Mono Nerd Fonts, Zsh and Powerlevel10k
-- Bibata cursors and a mountain background shared by XFCE and Slick Greeter
-- Interactive installation, automatic configuration backups and rollback IDs
+## Features
+
+- **Desktop** · Gruvbox Dark, GruvTahoe window controls, Gruvbox Plus icons, Bibata cursors and a compact XFCE panel.
+- **Terminal** · QTerminal, JetBrains Mono Nerd Fonts, Zsh, Powerlevel10k and Fastfetch.
+- **Appearance** · Matching QTerminal and Qt6ct palettes, with the same mountain wallpaper on XFCE and Slick Greeter.
+- **Recovery** · Automatic backups of managed settings and a rollback ID for each installation.
+
+## Requirements
+
+Use **Kali Rolling with XFCE on X11**, LightDM and systemd-logind. Wayland and other distributions are unsupported.
+
+You need a regular account with sudo access, a standard Linux home directory, Git, Bash, Python 3.11+, recent GNU coreutils, internet access and several GB of free space.
 
 ## Install
 
-Use Kali Rolling with XFCE on X11, LightDM, a normal sudo-capable account,
-Git, Bash, Python 3.11+, systemd-logind and recent GNU coreutils. Allow several
-GB of space, network access and a standard Linux home directory. Keep other
-graphical users logged out. See [requirements and troubleshooting](docs/installation.md).
+> [!IMPORTANT]
+> Setup installs packages and replaces selected settings. Try it in a disposable VM first. Take a snapshot, save your work and have other graphical users log out. Stopping LightDM closes graphical sessions.
 
-1. Use the reviewed candidate. Until publication, a clone may contain an older
-   version. Once the approved release is available, clone it outside managed folders.
+1. Download the stable release into your home directory.
 
    ```bash
-   git clone --branch v1.0.0 https://github.com/KavanSoni07/Nitro-Gruvbox.git
+   git clone --branch v1.0.0 https://github.com/KavanSoni07/Nitro-Gruvbox.git ~/Nitro-Gruvbox
    ```
 
-2. Press **Ctrl+Alt+F3**. If VMware captures the shortcut, run this in Kali instead.
+2. Press **Ctrl+Alt+F3** to open a text console. If VMware captures the shortcut, run this in Kali instead.
 
    ```bash
    sudo chvt 3
    ```
 
-3. Sign in on console 3 as your desktop user. Review the scripts, then run setup
-   **without sudo**.
+3. Sign in as the same user. Review the scripts and run setup **without sudo**.
 
    ```bash
    cd ~/Nitro-Gruvbox
-   ./restore.sh --check
-   ./setup.sh
+   ./restore.sh --check && ./setup.sh
    ```
 
-4. Switching consoles leaves XFCE running. Approving a LightDM stop closes
-   graphical sessions. Review each prompt, choose LightDM if asked and **save
-   the rollback ID**. After success, run `sudo systemctl start lightdm`.
+4. Review the prompts, choose LightDM if asked and **save the rollback ID**. After setup succeeds, run `sudo systemctl start lightdm` and sign in to XFCE.
 
 ## Roll back
 
-Save your work, sign in on a text console as the same user and substitute the
-newest active installation ID for the example below.
+Save your work and return to the text console as the same user. Find your newest active installation ID and replace `restore.abc12345` below.
 
 ```bash
 ls -lt "$HOME/.local/state/nitrogod"
 cd ~/Nitro-Gruvbox
-./restore.sh --rollback restore.abc12345
+./restore.sh --rollback restore.abc12345 && sudo systemctl start lightdm
 ```
 
-Rollback asks before stopping LightDM or your lingering xfconfd. It leaves APT
-changes in place and never reboots or changes the default boot target. If a
-closing session persists or a transaction fails, consult [recovery](docs/rollback.md)
-before restarting LightDM.
+Rollback leaves installed packages in place. If a session stays in the closing state or rollback fails, follow the [recovery guide](docs/rollback.md) before restarting LightDM.
 
-## Other commands
+## Testing and documentation
 
-| Command | Purpose |
-| --- | --- |
-| `./install.sh` | Install dependencies only |
-| `./restore.sh` | Restore user settings after dependencies are installed |
-| `./restore.sh --system` | Include shared assets and the login screen |
-| `./backup.sh` | Maintainers only. Refresh the snapshot from a private desktop |
+On a fresh official Kali XFCE VMware image, the maintainer visually verified the mountain wallpaper, login screen, QTerminal and Qt6ct palettes, and Powerlevel10k. After the session detection fix, installation and automatic rollback succeeded. The original Kali desktop and terminal returned.
 
-## Test coverage
+All **50 regression tests**, **70 snapshot checksums** and **three archives** passed. Exact file contents, ownership and permissions after rollback were not independently compared. Cross-version rollback from preview v2 and preservation of unrelated pictures remain unverified.
 
-Preview v2 completed setup and automatic rollback on a fresh official Kali
-XFCE VMware image. Visual appearance and journal status were verified. Exact
-file, owner and permission comparisons and a VM retest of the palettes and new login
-background remain pending. Wayland and other distributions are unsupported.
-See [results and test checklist](docs/testing.md).
+[Installation and troubleshooting](docs/installation.md) · [Rollback and recovery](docs/rollback.md) · [Testing and snapshot maintenance](docs/testing.md) · [Security](SECURITY.md)
 
 ## Credits and licensing
 
-Thanks to Kali, XFCE, Gruvbox, GruvTahoe, Gruvbox Plus, Bibata, JetBrains Mono,
-Nerd Fonts and Powerlevel10k contributors. [MIT](LICENSE) covers original code, documentation and palettes.
-The ChatGPT-generated [mountain artwork](snapshot/home/Pictures/mountain.png) is
-[CC BY 4.0](licenses/CC-BY-4.0.txt) to the extent of KavanSoni07’s rights. See [third-party notices](THIRD_PARTY_NOTICES.md) and
-[source records](docs/sources.md) for separate terms and credits.
+Thanks to the Kali, XFCE, Gruvbox, GruvTahoe, Gruvbox Plus, Bibata, JetBrains Mono, Nerd Fonts and Powerlevel10k contributors.
+
+The [MIT license](LICENSE) covers original project code, documentation and the two original palettes. The ChatGPT-generated [mountain artwork](snapshot/home/Pictures/mountain.png) is available under [CC BY 4.0](licenses/CC-BY-4.0.txt) to the extent of KavanSoni07’s rights. Bundled third-party works retain their own licenses. See [credits and notices](THIRD_PARTY_NOTICES.md) and [source records](docs/sources.md).

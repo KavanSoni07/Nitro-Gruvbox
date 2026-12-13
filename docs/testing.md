@@ -1,6 +1,6 @@
 # Kali VMware test results
 
-## Current publication candidate
+## v1.0.0 stable release
 
 On disposable Kali VMware, the final preview stopped at stage 2/5 on the
 first attempt when session 2 disappeared after LightDM stopped. Installation
@@ -9,15 +9,14 @@ login wallpaper, QTerminal, Qt6ct, Powerlevel10k and rollback. This does not
 verify exact file contents, ownership or modes.
 
 The shared session check now confirms a missing session with a fresh listing.
-On the patched candidate, all 50 regression tests passed, all 70 snapshot
+On the patched build, all 50 regression tests passed, all 70 snapshot
 checksums matched and all three archives passed verification. The maintainer
 confirmed successful installation and verified the desktop and login appearance
 in VMware. Automatic rollback `restore.uuvxnr9z` succeeded and visually restored
 the original Kali desktop and terminal. Exact file contents, ownership and
 permissions were not independently compared.
 
-Cross-version
-rollback from a v2 journal and unrelated picture preservation remain unverified.
+Cross-version rollback from a v2 journal and unrelated picture preservation remain unverified.
 
 ## v1.0.0 preparation — preview v2
 
